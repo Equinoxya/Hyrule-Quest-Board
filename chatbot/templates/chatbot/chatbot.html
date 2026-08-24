@@ -1,0 +1,33 @@
+{% extends 'quests/base.html' %}
+
+{% block title %}Tablette Sheikah - Hyrule Quest Board{% endblock %}
+
+{% block content %}
+<h2>TABLETTE SHEIKAH AI</h2>
+<p class="text-muted">Interroge le réseau ancien sur le royaume d'Hyrule, la Master Sword ou les reliques du passé.</p>
+
+<div class="card chat-box">
+    {% if bot_response %}
+        <div class="chat-message user-msg">
+            <strong>Link :</strong> {{ user_message }}
+        </div>
+        <div class="chat-message bot-msg">
+            <strong>Tablette Sheikah :</strong> {{ bot_response }}
+        </div>
+        <hr>
+    {% endif %}
+
+    <form method="post" class="chat-form">
+        {% csrf_token %}
+        <input 
+            type="text" 
+            name="message" 
+            placeholder="Pose une question sur l'univers de Zelda..." 
+            required 
+            class="chat-input"
+            autocomplete="off"
+        >
+        <button type="submit" class="btn">Consulter</button>
+    </form>
+</div>
+{% endblock %}
