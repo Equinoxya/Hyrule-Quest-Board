@@ -9,15 +9,18 @@
 
     <div class="card chat-card">
         <div class="chat-history">
-            {% if bot_response %}
-                <div class="chat-message user-msg">
-                    <span class="msg-author">Link</span>
-                    <div class="msg-content">{{ user_message }}</div>
-                </div>
-                <div class="chat-message bot-msg">
-                    <span class="msg-author">Tablette Sheikah</span>
-                    <div class="msg-content">{{ bot_response }}</div>
-                </div>
+            {% if conversation %}
+                <ol class="chat-thread">
+                    {% for message in conversation %}
+                        <li class="chat-message {% if message.role == 'user' %}user{% else %}bot{% endif %}-msg">
+                            <span class="msg-author">{% if message.role == 'user' %}Link{% else %}Tablette Sheikah{% endif %}</span>
+                            <div class="chat-bubble">
+                                <p class="msg-content">{{ message.content }}</p>
+                                <time class="chat-time">{{ message.time }}</time>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
             {% else %}
                 <div class="chat-placeholder">
                     <p><em>En attente d'une requête... Pose ta question ci-dessous.</em></p>
@@ -32,11 +35,19 @@
                 name="message" 
                 placeholder="Pose une question sur l'univers de Zelda..." 
                 required 
+                maxlength="500"
                 class="chat-input"
                 autocomplete="off"
             >
             <button type="submit" class="btn btn-submit">Consulter</button>
         </form>
+
+        {% if conversation %}
+            <form method="post" class="chat-clear-form">
+                {% csrf_token %}
+                <button type="submit" name="clear" value="1" class="btn-clear">Effacer la conversation</button>
+            </form>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
