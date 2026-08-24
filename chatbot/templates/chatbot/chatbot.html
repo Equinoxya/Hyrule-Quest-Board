@@ -3,31 +3,40 @@
 {% block title %}Tablette Sheikah - Hyrule Quest Board{% endblock %}
 
 {% block content %}
-<h2>TABLETTE SHEIKAH AI</h2>
-<p class="text-muted">Interroge le réseau ancien sur le royaume d'Hyrule, la Master Sword ou les reliques du passé.</p>
+<div class="chatbot-container">
+    <h2>TABLETTE SHEIKAH AI</h2>
+    <p class="text-muted">Interroge le réseau ancien sur le royaume d'Hyrule, la Master Sword ou les reliques du passé.</p>
 
-<div class="card chat-box">
-    {% if bot_response %}
-        <div class="chat-message user-msg">
-            <strong>Link :</strong> {{ user_message }}
+    <div class="card chat-card">
+        <div class="chat-history">
+            {% if bot_response %}
+                <div class="chat-message user-msg">
+                    <span class="msg-author">Link</span>
+                    <div class="msg-content">{{ user_message }}</div>
+                </div>
+                <div class="chat-message bot-msg">
+                    <span class="msg-author">Tablette Sheikah</span>
+                    <div class="msg-content">{{ bot_response }}</div>
+                </div>
+            {% else %}
+                <div class="chat-placeholder">
+                    <p><em>En attente d'une requête... Pose ta question ci-dessous.</em></p>
+                </div>
+            {% endif %}
         </div>
-        <div class="chat-message bot-msg">
-            <strong>Tablette Sheikah :</strong> {{ bot_response }}
-        </div>
-        <hr>
-    {% endif %}
 
-    <form method="post" class="chat-form">
-        {% csrf_token %}
-        <input 
-            type="text" 
-            name="message" 
-            placeholder="Pose une question sur l'univers de Zelda..." 
-            required 
-            class="chat-input"
-            autocomplete="off"
-        >
-        <button type="submit" class="btn">Consulter</button>
-    </form>
+        <form method="post" class="chat-form">
+            {% csrf_token %}
+            <input 
+                type="text" 
+                name="message" 
+                placeholder="Pose une question sur l'univers de Zelda..." 
+                required 
+                class="chat-input"
+                autocomplete="off"
+            >
+            <button type="submit" class="btn btn-submit">Consulter</button>
+        </form>
+    </div>
 </div>
 {% endblock %}

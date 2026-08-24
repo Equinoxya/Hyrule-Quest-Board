@@ -267,3 +267,100 @@ hr {
     background: linear-gradient(90deg, transparent, var(--card-border), transparent);
     margin: 25px 0;
 }
+/* Chatbot Section */
+.chatbot-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.chat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--sheikah-blue);
+    box-shadow: 0 0 20px var(--sheikah-glow);
+}
+
+.chat-history {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    margin: auto 0;
+}
+
+.chat-message {
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    line-height: 1.5;
+}
+
+.user-msg {
+    background: rgba(229, 184, 66, 0.1);
+    border: 1px solid rgba(229, 184, 66, 0.3);
+    color: var(--text-main);
+    align-self: flex-end;
+    width: 85%;
+}
+
+.bot-msg {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: var(--text-main);
+    align-self: flex-start;
+    width: 85%;
+}
+
+.msg-author {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.user-msg .msg-author {
+    color: var(--gold);
+}
+
+.bot-msg .msg-author {
+    color: var(--sheikah-blue);
+}
+
+/* Form Styles */
+.chat-form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.chat-input {
+    flex: 1;
+    width: 100%;
+    background: #0a0d14 !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    color: var(--text-main) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.95rem !important;
+    box-sizing: border-box !important;
+}
+
+.chat-input:focus {
+    outline: none !important;
+    border-color: var(--sheikah-blue) !important;
+    box-shadow: 0 0 12px var(--sheikah-glow) !important;
+}
+
+.btn-submit {
+    white-space: nowrap;
+}
