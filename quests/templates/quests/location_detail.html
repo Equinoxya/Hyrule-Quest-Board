@@ -9,7 +9,7 @@
 </div>
 
 <h3>Quests in this location</h3>
-<div style="display: grid; gap: 10px;">
+<div class="grid-container">
     {% for quest in quests %}
         <div class="card">
             <h4>{{ quest.title }}</h4>
@@ -17,9 +17,9 @@
             <p>
                 <strong>Status:</strong> 
                 {% if quest.is_completed %}
-                    <span class="badge" style="background-color: #d4edda; color: #155724;">Completed</span>
+                    <span class="badge badge-completed">Completed</span>
                 {% else %}
-                    <span class="badge" style="background-color: #fff3cd; color: #856404;">Available</span>
+                    <span class="badge badge-available">Available</span>
                 {% endif %}
             </p>
             <a href="{% url 'quest_detail' quest.pk %}" class="btn">View Quest</a>
@@ -29,7 +29,7 @@
     {% endfor %}
 </div>
 
-<div style="margin-top: 15px;">
+<div class="mt-15">
     <a href="{% url 'location_list' %}" class="btn">Back to Locations</a>
 </div>
 {% endblock %}

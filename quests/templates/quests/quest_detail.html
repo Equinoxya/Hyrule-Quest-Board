@@ -11,9 +11,9 @@
     <p>
         <strong>Status:</strong> 
         {% if quest.is_completed %}
-            <span class="badge" style="background-color: #d4edda; color: #155724;">Completed</span>
+            <span class="badge badge-completed">Completed</span>
         {% else %}
-            <span class="badge" style="background-color: #fff3cd; color: #856404;">Available</span>
+            <span class="badge badge-available">Available</span>
         {% endif %}
     </p>
     <hr>
@@ -21,7 +21,7 @@
     <p>{{ quest.description }}</p>
 </div>
 
-<div style="margin-top: 15px;">
+<div class="mt-15">
     <a href="{% url 'quest_list' %}" class="btn">Back to Quests</a>
 </div>
 {% endblock %}
