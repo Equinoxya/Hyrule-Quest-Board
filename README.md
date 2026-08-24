@@ -6,10 +6,10 @@ Application web Django permettant de gérer le tableau de quêtes du royaume d'H
 
 ## 🚀 Fonctionnalités
 
-- **Page d'accueil** : Statistiques dynamiques des quêtes (totales, disponibles, terminées) calculées via l'ORM Django.
-- **Gestion des quêtes** : Liste filtrable par statut, détails d'une quête avec récompenses en rubis et niveaux de difficulté.
-- **Lieux d'Hyrule** : Consultation des lieux et comptage dynamique des quêtes associées (annotate).
-- **Chatbot Sheikah (IA)** : Assistant virtuel 100 % local via Ollama (\gemma3:1b\), cadré par des consignes système strictes et de l'humour.
+- **Page d'accueil** : statistiques dynamiques des quêtes (totales, disponibles, terminées) calculées via l'ORM Django.
+- **Gestion des quêtes** : liste filtrable par statut, détail d'une quête avec récompense en rubis et niveau de difficulté.
+- **Lieux d'Hyrule** : consultation des lieux et comptage dynamique des quêtes associées (`annotate`).
+- **Chatbot Sheikah (IA)** : assistant virtuel 100 % local via Ollama (`gemma3:1b`), cadré par des consignes système strictes.
 
 ---
 
@@ -20,42 +20,76 @@ Application web Django permettant de gérer le tableau de quêtes du royaume d'H
 - Ollama (installé et fonctionnel en arrière-plan)
 
 ### 2. Installation de l'environnement Python
-Bash
+
+```bash
 # Création et activation de l'environnement virtuel
 python -m venv venv
-source venv/bin/activate  # Sur Windows : venv\ScriptActivate
+source venv/bin/activate  # Sur Windows : venv\Scripts\activate
+
 # Installation des dépendances
 pip install -r requirements.txt
+```
 
 ### 3. Téléchargement du modèle IA
+
 Assure-toi qu'Ollama est lancé, puis exécute dans un terminal :
-\\Bash
+
+```bash
 ollama pull gemma3:1b
-\
-### 4. Lancement de l'application
-\\Bash
+```
+
+### 4. Configuration des variables d'environnement
+
+Crée un fichier `.env` à la racine du projet (non fourni sur le repo pour des raisons de sécurité) :
+
+```
+SECRET_KEY=une_cle_secrete_de_ton_choix
+DEBUG=True
+```
+
+### 5. Lancement de l'application
+
+```bash
 # Application des migrations
 python manage.py migrate
 
+# Chargement des données de démonstration (4 lieux, 8 quêtes)
+python manage.py loaddata quests/fixtures/initial_data.json
+
 # Lancement du serveur
 python manage.py runserver
-. Rends-toi sur http://127.0.0.1:8000/ dans ton navigateur.
+```
 
+Rends-toi ensuite sur [http://127.0.0.1:8000/](http://127.0.0.1:8000/) dans ton navigateur.
 
- 📁 Structure du Projet
+---
+
+## 📁 Structure du projet
 
 ```
-├── hyrule_board/         # Configuration globale du projet Django
+├── Hyrule_board/          # Configuration globale du projet Django
 │   ├── settings.py
 │   └── urls.py
-├── quests/               # Application dédiée aux quêtes et lieux
+├── quests/                # Application dédiée aux quêtes et lieux
 │   ├── models.py
 │   ├── views.py
 │   ├── urls.py
-│   └── static/quests/    # Feuillets de style Sheikah Slate (CSS)
-├── chatbot/              # Application dédiée au Chatbot Sheikah
-│   ├── views.py          # Logique d'appel API Ollama & System Prompt
+│   ├── admin.py
+│   ├── fixtures/          # Données de démonstration (initial_data.json)
+│   ├── static/quests/     # Feuille de style Sheikah Slate (CSS)
+│   └── templates/quests/  # Templates (base, home, quêtes, lieux)
+├── chatbot/                # Application dédiée au Chatbot Sheikah
+│   ├── views.py            # Logique d'appel API Ollama & system prompt
 │   ├── urls.py
-│   └── templates/        # Interface de la Tablette Sheikah
+│   └── templates/chatbot/  # Interface de la Tablette Sheikah
 ├── manage.py
+├── requirements.txt
 └── README.md
+```
+
+---
+
+## 🔒 Notes sur la sécurité
+
+- `SECRET_KEY` et `DEBUG` sont chargés depuis un fichier `.env` (non versionné) via `python-dotenv`, plutôt que codés en dur dans `settings.py`.
+- `db.sqlite3` n'est pas versionné : utilise la fixture `quests/fixtures/initial_data.json` pour repeupler la base après un clone.
