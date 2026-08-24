@@ -1,0 +1,38 @@
+{% extends 'quests/base.html' %}
+
+{% block title %}Quests - Hyrule Quest Board{% endblock %}
+
+{% block content %}
+<h2>QUESTS</h2>
+
+<!-- Buttons to filter by status -->
+<div style="margin-bottom: 20px;">
+    <strong>Filter:</strong>
+    <a href="{% url 'quest_list' %}?status=all" class="btn" style="{% if current_filter == 'all' %}background-color: #5a4515;{% endif %}">All</a>
+    <a href="{% url 'quest_list' %}?status=available" class="btn" style="{% if current_filter == 'available' %}background-color: #5a4515;{% endif %}">Available</a>
+    <a href="{% url 'quest_list' %}?status=completed" class="btn" style="{% if current_filter == 'completed' %}background-color: #5a4515;{% endif %}">Completed</a>
+</div>
+
+<!-- List of quests -->
+<div style="display: grid; gap: 15px;">
+    {% for quest in quests %}
+        <div class="card">
+            <h3>{{ quest.title }}</h3>
+            <p><strong>Location:</strong> {{ quest.location.name }}</p>
+            <p><strong>Difficulty:</strong> {{ quest.difficulty }}</p>
+            <p><strong>Reward:</strong> {{ quest.reward }} rupees</p>
+            <p>
+                <strong>Status:</strong> 
+                {% if quest.is_completed %}
+                    <span class="badge" style="background-color: #d4edda; color: #155724;">Completed</span>
+                {% else %}
+                    <span class="badge" style="background-color: #fff3cd; color: #856404;">Available</span>
+                {% endif %}
+            </p>
+            <a href="{% url 'quest_detail' quest.pk %}" class="btn">View Quest</a>
+        </div>
+    {% empty %}
+        <p>No quests found for this filter.</p>
+    {% endfor %}
+</div>
+{% endblock %}

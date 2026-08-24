@@ -1,0 +1,20 @@
+{% extends 'quests/base.html' %}
+
+{% block title %}Explore Hyrule - Hyrule Quest Board{% endblock %}
+
+{% block content %}
+<h2>EXPLORE HYRULE</h2>
+
+<div style="display: grid; gap: 15px;">
+    {% for location in locations %}
+        <div class="card">
+            <h3>{{ location.name }}</h3>
+            <p><strong>Region:</strong> {{ location.region }}</p>
+            <p><strong>Quests:</strong> {{ location.quest_count }}</p>
+            <a href="{% url 'location_detail' location.pk %}" class="btn">View Location</a>
+        </div>
+    {% empty %}
+        <p>No locations found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

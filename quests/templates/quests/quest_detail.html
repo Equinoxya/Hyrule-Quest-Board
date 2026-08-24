@@ -1,0 +1,27 @@
+{% extends 'quests/base.html' %}
+
+{% block title %}{{ quest.title }} - Hyrule Quest Board{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ quest.title }}</h2>
+    <p><strong>Location:</strong> <a href="{% url 'location_detail' quest.location.pk %}">{{ quest.location.name }}</a></p>
+    <p><strong>Difficulty:</strong> {{ quest.difficulty }}</p>
+    <p><strong>Reward:</strong> {{ quest.reward }} rupees</p>
+    <p>
+        <strong>Status:</strong> 
+        {% if quest.is_completed %}
+            <span class="badge" style="background-color: #d4edda; color: #155724;">Completed</span>
+        {% else %}
+            <span class="badge" style="background-color: #fff3cd; color: #856404;">Available</span>
+        {% endif %}
+    </p>
+    <hr>
+    <p><strong>Description:</strong></p>
+    <p>{{ quest.description }}</p>
+</div>
+
+<div style="margin-top: 15px;">
+    <a href="{% url 'quest_list' %}" class="btn">Back to Quests</a>
+</div>
+{% endblock %}
