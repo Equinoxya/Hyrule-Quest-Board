@@ -9,7 +9,7 @@ Application web Django permettant de gérer le tableau de quêtes du royaume d'H
 - **Page d'accueil** : statistiques dynamiques des quêtes (totales, disponibles, terminées) calculées via l'ORM Django.
 - **Gestion des quêtes** : liste filtrable par statut, détail d'une quête avec récompense en rubis et niveau de difficulté.
 - **Lieux d'Hyrule** : consultation des lieux et comptage dynamique des quêtes associées (`annotate`).
-- **Chatbot Sheikah (IA)** : assistant virtuel 100 % local via Ollama (`gemma3:1b`), cadré par des consignes système strictes.
+- **Chatbot Sheikah (IA)** : assistant virtuel 100 % local via Ollama (`smollm2:1.7b`), cadré par des consignes système strictes.
 
 ---
 
@@ -35,7 +35,7 @@ pip install -r requirements.txt
 Assure-toi qu'Ollama est lancé, puis exécute dans un terminal :
 
 ```bash
-ollama pull gemma3:1b
+ollama pull smollm2:1.7b
 ```
 
 ### 4. Configuration des variables d'environnement
