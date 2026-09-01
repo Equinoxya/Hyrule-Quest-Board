@@ -1,11 +1,7 @@
 from django.shortcuts import render, redirect
 from django.utils import timezone
-import os
 import requests
-from dotenv import load_dotenv
 
-load_dotenv()
-model = os.environ.get('MODEL')
 # Create your views here.
 SYSTEM_PROMPT = (
 "Tu es la Tablette Sheikah, un assistant spécialisé exclusivement dans l'univers "
